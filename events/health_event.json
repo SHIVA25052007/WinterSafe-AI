@@ -1,0 +1,24 @@
+{
+  "resource": "/api/health",
+  "path": "/api/health",
+  "httpMethod": "GET",
+  "headers": {
+    "Accept": "*/*"
+  },
+  "queryStringParameters": null,
+  "pathParameters": null,
+  "stageVariables": null,
+  "requestContext": {
+    "resourceId": "local",
+    "resourcePath": "/api/health",
+    "httpMethod": "GET",
+    "requestId": "local-invoke-health",
+    "stage": "Prod",
+    "identity": {
+      "sourceIp": "127.0.0.1",
+      "userAgent": "sam-local-invoke"
+    }
+  },
+  "body": null,
+  "isBase64Encoded": false
+}

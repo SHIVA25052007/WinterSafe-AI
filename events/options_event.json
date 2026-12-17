@@ -1,0 +1,27 @@
+{
+  "resource": "/api/analyze-risk",
+  "path": "/api/analyze-risk",
+  "httpMethod": "OPTIONS",
+  "headers": {
+    "Accept": "*/*",
+    "Origin": "http://localhost:5173",
+    "Access-Control-Request-Method": "POST",
+    "Access-Control-Request-Headers": "content-type"
+  },
+  "queryStringParameters": null,
+  "pathParameters": null,
+  "stageVariables": null,
+  "requestContext": {
+    "resourceId": "local",
+    "resourcePath": "/api/analyze-risk",
+    "httpMethod": "OPTIONS",
+    "requestId": "local-invoke-options",
+    "stage": "Prod",
+    "identity": {
+      "sourceIp": "127.0.0.1",
+      "userAgent": "sam-local-invoke"
+    }
+  },
+  "body": null,
+  "isBase64Encoded": false
+}

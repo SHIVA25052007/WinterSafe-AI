@@ -1,0 +1,24 @@
+{
+  "resource": "/api/thresholds",
+  "path": "/api/thresholds",
+  "httpMethod": "GET",
+  "headers": {
+    "Accept": "*/*"
+  },
+  "queryStringParameters": null,
+  "pathParameters": null,
+  "stageVariables": null,
+  "requestContext": {
+    "resourceId": "local",
+    "resourcePath": "/api/thresholds",
+    "httpMethod": "GET",
+    "requestId": "local-invoke-thresholds",
+    "stage": "Prod",
+    "identity": {
+      "sourceIp": "127.0.0.1",
+      "userAgent": "sam-local-invoke"
+    }
+  },
+  "body": null,
+  "isBase64Encoded": false
+}

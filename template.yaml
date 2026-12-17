@@ -1,41 +1,93 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
 Description: >
-  winter-safe-lambda-practice
+  WinterSafe AI - serverless weather-safety risk engine (AWS SAM).
 
-  Sample SAM Template for winter-safe-lambda-practice
+  Two Python 3.14 Lambda functions share an implicit API Gateway REST API:
+    - HelloWorldFunction: preserved original /hello baseline route.
+    - RiskEngineFunction: /api/health, /api/thresholds and /api/analyze-risk.
 
-# More info about Globals: https://github.com/awslabs/serverless-application-model/blob/master/docs/globals.rst
+  This repository is designed and verified for LOCAL emulation with
+  `sam build` and `sam local start-api` (Docker). No cloud deployment is needed
+  for the hackathon demo and none has been performed by the project.
+
 Globals:
   Function:
-    Timeout: 3
-
-    # You can add LoggingConfig parameters such as the Logformat, Log Group, and SystemLogLevel or ApplicationLogLevel. Learn more here https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html#sam-function-loggingconfig.
+    Timeout: 5
+    MemorySize: 128
+    Runtime: python3.14
+    Architectures:
+      - x86_64
     LoggingConfig:
       LogFormat: JSON
+
 Resources:
+  # ---------------------------------------------------------------------------
+  # Original hello-world function, preserved so existing local tests keep working.
+  # ---------------------------------------------------------------------------
   HelloWorldFunction:
-    Type: AWS::Serverless::Function # More info about Function Resource: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#awsserverlessfunction
+    Type: AWS::Serverless::Function
     Properties:
       CodeUri: hello_world/
       Handler: app.lambda_handler
-      Runtime: python3.14
-      Architectures:
-      - x86_64
       Events:
         HelloWorld:
-          Type: Api # More info about API Event Source: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#api
+          Type: Api
           Properties:
             Path: /hello
             Method: get
 
+  # ---------------------------------------------------------------------------
+  # WinterSafe Risk Engine - deterministic, transparent rule-based analysis.
+  # Standard library only; no AWS SDK calls and no paid AI/weather APIs.
+  # ---------------------------------------------------------------------------
+  RiskEngineFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: risk_engine/
+      Handler: app.lambda_handler
+      Timeout: 10
+      Description: WinterSafe AI rule-based weather-safety risk analysis API
+      Environment:
+        Variables:
+          WINTERSAFE_ENV: local-sam
+          ALLOWED_ORIGINS: "*"
+      Events:
+        Health:
+          Type: Api
+          Properties:
+            Path: /api/health
+            Method: get
+        HealthOptions:
+          Type: Api
+          Properties:
+            Path: /api/health
+            Method: options
+        Thresholds:
+          Type: Api
+          Properties:
+            Path: /api/thresholds
+            Method: get
+        ThresholdsOptions:
+          Type: Api
+          Properties:
+            Path: /api/thresholds
+            Method: options
+        AnalyzeRisk:
+          Type: Api
+          Properties:
+            Path: /api/analyze-risk
+            Method: post
+        AnalyzeRiskOptions:
+          Type: Api
+          Properties:
+            Path: /api/analyze-risk
+            Method: options
+
 Outputs:
-  # ServerlessRestApi is an implicit API created out of Events key under Serverless::Function
-  # Find out more about other implicit resources you can reference within SAM
-  # https://github.com/awslabs/serverless-application-model/blob/master/docs/internals/generated_resources.rst#api
+  # Original outputs retained.
   HelloWorldApi:
-    Description: API Gateway endpoint URL for Prod stage for Hello World 
-      function
+    Description: API Gateway endpoint URL for the preserved hello-world route (if deployed in future; not deployed by this project)
     Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/Prod/hello/"
   HelloWorldFunction:
     Description: Hello World Lambda Function ARN
@@ -43,3 +95,14 @@ Outputs:
   HelloWorldFunctionIamRole:
     Description: Implicit IAM Role created for Hello World function
     Value: !GetAtt HelloWorldFunctionRole.Arn
+
+  # WinterSafe AI outputs (for documentation/reference only; no deployment performed).
+  WinterSafeApiBaseUrl:
+    Description: Base URL pattern for the WinterSafe API when deployed in a future, explicitly authorized AWS account
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/Prod"
+  RiskEngineFunction:
+    Description: WinterSafe Risk Engine Lambda Function ARN (not deployed by this project)
+    Value: !GetAtt RiskEngineFunction.Arn
+  RiskEngineFunctionIamRole:
+    Description: Implicit least-privilege IAM Role created for the Risk Engine function
+    Value: !GetAtt RiskEngineFunctionRole.Arn

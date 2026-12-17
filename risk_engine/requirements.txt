@@ -1,0 +1,2 @@
+# Intentionally empty: the WinterSafe Risk Engine uses only the Python standard
+# library, keeping the Lambda package small, fast and free of third-party risk.

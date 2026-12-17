@@ -1,0 +1,25 @@
+{
+  "resource": "/api/analyze-risk",
+  "path": "/api/analyze-risk",
+  "httpMethod": "POST",
+  "headers": {
+    "Accept": "*/*",
+    "Content-Type": "application/json"
+  },
+  "queryStringParameters": null,
+  "pathParameters": null,
+  "stageVariables": null,
+  "requestContext": {
+    "resourceId": "local",
+    "resourcePath": "/api/analyze-risk",
+    "httpMethod": "POST",
+    "requestId": "local-invoke-invalid",
+    "stage": "Prod",
+    "identity": {
+      "sourceIp": "127.0.0.1",
+      "userAgent": "sam-local-invoke"
+    }
+  },
+  "body": "{\"current\": {\"temperature_2m\": 5.0}}",
+  "isBase64Encoded": false
+}
