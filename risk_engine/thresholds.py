@@ -177,7 +177,7 @@ THRESHOLD_GUIDE = [
         "id": "flood_runoff",
         "title": "Runoff & flood indicator",
         "unit": "mm runoff index",
-        "window": "Next 72 hours of hourly precipitation, snowfall and temperature (at least 48 valid hours required)",
+        "window": "Next 72 hours of hourly precipitation, snowfall and temperature (at least 58 valid hours required)",
         "summary": "A rainfall-runoff indicator combining forecast rain with an estimate of snowmelt. It is not a flood warning.",
         "tiers": [
             {"level": "severe", "rule": "Runoff index ≥ 150 mm"},

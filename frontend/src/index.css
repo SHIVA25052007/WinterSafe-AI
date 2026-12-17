@@ -1,0 +1,1035 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme {
+  --font-sans: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Outfit Variable', 'Outfit', 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ice-50: #f0f9ff;
+  --color-ice-100: #e0f2fe;
+  --color-ice-200: #bae6fd;
+  --color-ice-300: #7dd3fc;
+  --color-ice-400: #38bdf8;
+  --color-ice-500: #0ea5e9;
+  --color-ice-600: #0284c7;
+  --color-navy-900: #071226;
+  --color-navy-950: #040a17;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #050b18;
+  --bg-2: #08142a;
+  --surface: rgba(13, 28, 54, 0.72);
+  --surface-strong: rgba(11, 24, 47, 0.94);
+  --surface-soft: rgba(125, 211, 252, 0.06);
+  --surface-hover: rgba(125, 211, 252, 0.11);
+  --border: rgba(125, 211, 252, 0.16);
+  --border-strong: rgba(125, 211, 252, 0.34);
+  --text: #f2f8ff;
+  --text-muted: #a9bfd9;
+  --text-soft: #7d96b5;
+  --accent: #38bdf8;
+  --accent-strong: #7dd3fc;
+  --accent-2: #67e8f9;
+  --accent-ink: #04131f;
+  --ring: rgba(56, 189, 248, 0.55);
+  --shadow-card: 0 24px 60px -28px rgba(2, 10, 25, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-pop: 0 30px 90px -24px rgba(0, 6, 18, 0.9);
+  --danger: #fb7185;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --glow-1: rgba(14, 165, 233, 0.22);
+  --glow-2: rgba(99, 102, 241, 0.16);
+  --glow-3: rgba(34, 211, 238, 0.1);
+  --grid-line: rgba(125, 211, 252, 0.05);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #eef5fc;
+  --bg-2: #e4eefb;
+  --surface: rgba(255, 255, 255, 0.8);
+  --surface-strong: rgba(255, 255, 255, 0.96);
+  --surface-soft: rgba(2, 132, 199, 0.06);
+  --surface-hover: rgba(2, 132, 199, 0.1);
+  --border: rgba(3, 105, 161, 0.16);
+  --border-strong: rgba(3, 105, 161, 0.32);
+  --text: #0a1a32;
+  --text-muted: #3f5876;
+  --text-soft: #607a99;
+  --accent: #0284c7;
+  --accent-strong: #0369a1;
+  --accent-2: #0e7490;
+  --accent-ink: #f0f9ff;
+  --ring: rgba(2, 132, 199, 0.55);
+  --shadow-card: 0 22px 50px -30px rgba(15, 60, 110, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --shadow-pop: 0 30px 80px -30px rgba(15, 60, 110, 0.45);
+  --danger: #e11d48;
+  --success: #059669;
+  --warning: #b45309;
+  --glow-1: rgba(56, 189, 248, 0.28);
+  --glow-2: rgba(129, 140, 248, 0.18);
+  --glow-3: rgba(34, 211, 238, 0.16);
+  --grid-line: rgba(3, 105, 161, 0.06);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.32);
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(125, 211, 252, 0.28) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(125, 211, 252, 0.26);
+  border-radius: 999px;
+}
+
+@layer components {
+  .glass {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(18px) saturate(130%);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+  }
+
+  .glass-strong {
+    background: var(--surface-strong);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-pop);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+  }
+
+  .surface-soft {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+  }
+
+  .text-muted {
+    color: var(--text-muted);
+  }
+  .text-soft {
+    color: var(--text-soft);
+  }
+  .text-accent {
+    color: var(--accent);
+  }
+  .border-token {
+    border-color: var(--border);
+  }
+  .bg-surface-soft {
+    background: var(--surface-soft);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.9rem;
+    padding: 0.6rem 1rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.2;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    white-space: nowrap;
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.99);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #38bdf8, #22d3ee 55%, #818cf8);
+    color: #03111f;
+    box-shadow: 0 14px 34px -16px rgba(56, 189, 248, 0.75);
+  }
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.06);
+    box-shadow: 0 18px 40px -16px rgba(56, 189, 248, 0.9);
+  }
+  .btn-ghost {
+    background: var(--surface-soft);
+    border-color: var(--border);
+    color: var(--text);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
+  }
+  .btn-soft {
+    background: transparent;
+    color: var(--text-muted);
+  }
+  .btn-soft:hover:not(:disabled) {
+    background: var(--surface-soft);
+    color: var(--text);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    padding: 0.36rem 0.78rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all 0.18s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+    background: var(--surface-hover);
+  }
+  .chip[aria-pressed='true'],
+  .chip[data-active='true'] {
+    color: var(--accent-ink);
+    background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+    border-color: transparent;
+  }
+  [data-theme='light'] .chip[aria-pressed='true'],
+  [data-theme='light'] .chip[data-active='true'] {
+    color: #f0f9ff;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .card-pad {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(18px) saturate(130%);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    padding: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .card-pad {
+      padding: 1.6rem;
+    }
+  }
+
+  .input-shell {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .input-shell:focus-within {
+    border-color: var(--border-strong);
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, var(--surface-soft) 25%, var(--surface-hover) 50%, var(--surface-soft) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s ease-in-out infinite;
+    border-radius: 0.75rem;
+  }
+}
+
+/* Ambient page background */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(1100px 620px at 12% -8%, var(--glow-1), transparent 62%),
+    radial-gradient(900px 560px at 92% 4%, var(--glow-2), transparent 60%),
+    radial-gradient(900px 700px at 50% 108%, var(--glow-3), transparent 64%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 55%, var(--bg) 100%);
+}
+.aurora::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black 20%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black 20%, transparent 78%);
+}
+.aurora-blob {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(70px);
+  opacity: 0.5;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+.aurora-blob-1 {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  left: -80px;
+  background: rgba(14, 165, 233, 0.35);
+}
+.aurora-blob-2 {
+  width: 380px;
+  height: 380px;
+  top: 10%;
+  right: -100px;
+  background: rgba(99, 102, 241, 0.3);
+  animation-delay: -8s;
+}
+.aurora-blob-3 {
+  width: 460px;
+  height: 460px;
+  bottom: -200px;
+  left: 32%;
+  background: rgba(34, 211, 238, 0.2);
+  animation-delay: -14s;
+}
+[data-theme='light'] .aurora-blob {
+  opacity: 0.35;
+}
+
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.snow-dot {
+  position: absolute;
+  top: -5%;
+  border-radius: 999px;
+  background: rgba(186, 230, 253, 0.75);
+  box-shadow: 0 0 8px rgba(125, 211, 252, 0.55);
+  animation: snow-fall linear infinite;
+}
+[data-theme='light'] .snow-dot {
+  background: rgba(2, 132, 199, 0.35);
+  box-shadow: none;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(40px, 30px, 0) scale(1.08);
+  }
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(var(--drift, 24px), 112vh, 0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  80%,
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes soft-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, #e0f2fe 0%, #7dd3fc 38%, #67e8f9 62%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme='light'] .text-gradient {
+  background: linear-gradient(120deg, #0c4a6e 0%, #0284c7 40%, #0891b2 65%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Weather glyph micro-animations (hand-authored SVG in WeatherIcon.tsx)
+   --------------------------------------------------------------------------- */
+.weather-icon {
+  flex-shrink: 0;
+  filter: drop-shadow(0 8px 16px rgba(14, 165, 233, 0.22));
+}
+.wi-sun {
+  transform-origin: 25px 24px;
+  animation: wi-spin 26s linear infinite;
+}
+.wi-rain {
+  animation: wi-rain 1.5s ease-in infinite;
+}
+.wi-snow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wi-snow 2.4s ease-in-out infinite;
+}
+.wi-fog {
+  animation: wi-fog 3.2s ease-in-out infinite alternate;
+}
+.wi-bolt {
+  animation: wi-bolt 2.2s ease-in-out infinite;
+}
+.weather-icon-lg {
+  animation: wi-float 5s ease-in-out infinite;
+}
+@keyframes wi-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes wi-rain {
+  0% {
+    transform: translateY(-2px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(5px);
+    opacity: 0.15;
+  }
+}
+@keyframes wi-snow {
+  0%,
+  100% {
+    transform: translateY(-1px) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(2.5px) rotate(8deg);
+  }
+}
+@keyframes wi-fog {
+  from {
+    transform: translateX(-2px);
+    opacity: 0.65;
+  }
+  to {
+    transform: translateX(2px);
+    opacity: 1;
+  }
+}
+@keyframes wi-bolt {
+  0%,
+  86%,
+  100% {
+    opacity: 1;
+  }
+  88%,
+  92% {
+    opacity: 0.25;
+  }
+  90% {
+    opacity: 1;
+  }
+}
+@keyframes wi-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Nivara — original snow-sprite mascot (SVG in assistant/Nivara.tsx)
+   --------------------------------------------------------------------------- */
+.nivara-mascot {
+  display: inline-block;
+  line-height: 0;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.nivara-svg {
+  overflow: visible;
+  transition: filter 0.25s ease;
+}
+.nivara-mascot-listening .nivara-svg {
+  filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.4));
+}
+.nivara-mascot-speaking .nivara-svg {
+  filter: drop-shadow(0 0 18px rgba(103, 232, 249, 0.42));
+}
+.nivara-mascot-happy .nivara-svg {
+  filter: drop-shadow(0 0 18px rgba(165, 180, 252, 0.38));
+}
+
+.nivara-float {
+  transform-box: view-box;
+  transform-origin: 110px 216px;
+  animation: nivara-bob 4.4s ease-in-out infinite;
+}
+.nivara-breathe {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: nivara-breathe 3.8s ease-in-out infinite;
+}
+.nivara-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nivara-shadow 4.4s ease-in-out infinite;
+}
+.nivara-scarf-tail {
+  transform-box: fill-box;
+  transform-origin: 10% 10%;
+  animation: nivara-scarf 3.4s ease-in-out infinite alternate;
+}
+.nivara-pom {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.nivara-arm {
+  transform-box: view-box;
+}
+.nivara-flap {
+  transform-box: fill-box;
+  transform-origin: 50% 10%;
+}
+
+/* Eyes + blink */
+.nivara-eye-open,
+.nivara-eye-happy {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.2s ease, transform 0.28s ease;
+}
+.nivara-eye-happy {
+  opacity: 0;
+}
+.nivara-eye-lid {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleY(0);
+  animation: nivara-blink 5.6s ease-in-out infinite;
+}
+
+/* State-driven mouths + effects */
+.nivara-mouth,
+.nivara-fx > g {
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+.nivara-fx > g path,
+.nivara-fx > g circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.nivara-svg[data-state='idle'] .nivara-mouth-smile,
+.nivara-svg[data-state='listening'] .nivara-mouth-listen,
+.nivara-svg[data-state='thinking'] .nivara-mouth-think,
+.nivara-svg[data-state='speaking'] .nivara-mouth-speak,
+.nivara-svg[data-state='happy'] .nivara-mouth-happy {
+  opacity: 1;
+}
+.nivara-svg[data-state='idle'] .nivara-fx-idle,
+.nivara-svg[data-state='listening'] .nivara-fx-listen,
+.nivara-svg[data-state='thinking'] .nivara-fx-think,
+.nivara-svg[data-state='speaking'] .nivara-fx-speak,
+.nivara-svg[data-state='happy'] .nivara-fx-happy {
+  opacity: 1;
+}
+
+/* Listening: head tilt, wider eyes, ear flaps lift, sound waves pulse */
+.nivara-svg[data-state='listening'] .nivara-float {
+  animation: nivara-listen 1.9s ease-in-out infinite;
+}
+.nivara-svg[data-state='listening'] .nivara-eye-open {
+  transform: scale(1.08);
+}
+.nivara-svg[data-state='listening'] .nivara-flap-left {
+  animation: nivara-ear-left 1.1s ease-in-out infinite alternate;
+}
+.nivara-svg[data-state='listening'] .nivara-flap-right {
+  animation: nivara-ear-right 1.1s ease-in-out infinite alternate;
+}
+.nivara-svg[data-state='listening'] .nivara-fx-listen path {
+  animation: nivara-wave 1.15s ease-in-out infinite;
+}
+.nivara-svg[data-state='listening'] .nivara-fx-listen path:nth-child(2),
+.nivara-svg[data-state='listening'] .nivara-fx-listen path:nth-child(4) {
+  animation-delay: 0.22s;
+}
+
+/* Thinking: slow sway, eyes glance up, thought bubbles rise, pom-pom tilts */
+.nivara-svg[data-state='thinking'] .nivara-float {
+  animation: nivara-think 2.6s ease-in-out infinite;
+}
+.nivara-svg[data-state='thinking'] .nivara-eye-open {
+  animation: nivara-eyes-think 1.9s ease-in-out infinite alternate;
+}
+.nivara-svg[data-state='thinking'] .nivara-pom {
+  animation: nivara-pom-think 1.3s ease-in-out infinite alternate;
+}
+.nivara-svg[data-state='thinking'] .nivara-fx-think circle {
+  animation: nivara-thought 1.8s ease-in-out infinite;
+}
+.nivara-svg[data-state='thinking'] .nivara-fx-think circle:nth-child(2) {
+  animation-delay: 0.25s;
+}
+.nivara-svg[data-state='thinking'] .nivara-fx-think circle:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+/* Speaking: cheerful talk bounce, mouth flaps, waves radiate */
+.nivara-svg[data-state='speaking'] .nivara-float {
+  animation: nivara-speak 0.66s ease-in-out infinite;
+}
+.nivara-svg[data-state='speaking'] .nivara-mouth-speak {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nivara-talk 0.3s ease-in-out infinite alternate;
+}
+.nivara-svg[data-state='speaking'] .nivara-arm-right {
+  transform-origin: 170px 160px;
+  animation: nivara-gesture 0.8s ease-in-out infinite alternate;
+}
+.nivara-svg[data-state='speaking'] .nivara-fx-speak path {
+  animation: nivara-wave 0.9s ease-in-out infinite;
+}
+.nivara-svg[data-state='speaking'] .nivara-fx-speak path:nth-child(2),
+.nivara-svg[data-state='speaking'] .nivara-fx-speak path:nth-child(4) {
+  animation-delay: 0.2s;
+}
+
+/* Happy: arc eyes, open smile, little jump, waving mitten, sparkles */
+.nivara-svg[data-state='happy'] .nivara-float {
+  animation: nivara-happy-jump 0.9s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+}
+.nivara-svg[data-state='happy'] .nivara-eye-open {
+  opacity: 0;
+}
+.nivara-svg[data-state='happy'] .nivara-eye-happy {
+  opacity: 1;
+}
+.nivara-svg[data-state='happy'] .nivara-eye-lid {
+  animation: none;
+  opacity: 0;
+}
+.nivara-svg[data-state='happy'] .nivara-arm-left {
+  transform-origin: 50px 158px;
+  animation: nivara-cheer-left 0.9s ease-in-out infinite alternate;
+}
+.nivara-svg[data-state='happy'] .nivara-arm-right {
+  transform-origin: 170px 160px;
+  animation: nivara-wave-hand 0.5s ease-in-out infinite alternate;
+}
+.nivara-svg[data-state='happy'] .nivara-fx-happy path {
+  animation: nivara-sparkle 1.1s ease-in-out infinite;
+}
+.nivara-svg[data-state='happy'] .nivara-fx-happy path:nth-child(2) {
+  animation-delay: 0.3s;
+}
+.nivara-svg[data-state='happy'] .nivara-fx-happy path:nth-child(3) {
+  animation-delay: 0.55s;
+}
+
+/* Hover: perk up while idle (the “hover” animation) */
+.nivara-mascot:hover .nivara-svg[data-state='idle'] .nivara-float {
+  animation: nivara-hover 0.92s ease-in-out infinite;
+}
+.nivara-mascot:hover .nivara-svg[data-state='idle'] .nivara-eye-open {
+  transform: scale(1.07);
+}
+.nivara-mascot:hover .nivara-svg[data-state='idle'] .nivara-arm-right {
+  transform-origin: 170px 160px;
+  animation: nivara-gesture 0.7s ease-in-out infinite alternate;
+}
+
+/* Dock pulse ring helper */
+.nivara-dock-halo {
+  position: absolute;
+  inset: 6%;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 48%, rgba(56, 189, 248, 0.35), rgba(56, 189, 248, 0) 68%);
+  filter: blur(8px);
+  pointer-events: none;
+  z-index: 0;
+}
+.nivara-dock-mascot {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 14px 20px rgba(2, 12, 30, 0.5));
+}
+
+@keyframes nivara-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes nivara-breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.016, 1.028);
+  }
+}
+@keyframes nivara-shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: scaleX(0.9);
+    opacity: 0.2;
+  }
+}
+@keyframes nivara-scarf {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+@keyframes nivara-blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(0);
+  }
+  93%,
+  95% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0);
+  }
+}
+@keyframes nivara-listen {
+  0%,
+  100% {
+    transform: rotate(-2.5deg) translateY(0);
+  }
+  50% {
+    transform: rotate(2.5deg) translateY(-5px);
+  }
+}
+@keyframes nivara-think {
+  0%,
+  100% {
+    transform: rotate(-1.5deg) translate(0, 0);
+  }
+  50% {
+    transform: rotate(1.8deg) translate(2px, -5px);
+  }
+}
+@keyframes nivara-speak {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.8deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(0.8deg);
+  }
+}
+@keyframes nivara-happy-jump {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  45% {
+    transform: translateY(-11px) rotate(1.5deg);
+  }
+  70% {
+    transform: translateY(-2px) rotate(0deg);
+  }
+}
+@keyframes nivara-hover {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+@keyframes nivara-talk {
+  from {
+    transform: scaleY(0.55) scaleX(1.08);
+  }
+  to {
+    transform: scaleY(1.18) scaleX(0.94);
+  }
+}
+@keyframes nivara-wave {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateX(0) scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(3px) scale(1.03);
+  }
+}
+@keyframes nivara-thought {
+  0%,
+  100% {
+    transform: translateY(2px) scale(0.85);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-4px) scale(1.08);
+    opacity: 1;
+  }
+}
+@keyframes nivara-pom-think {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+@keyframes nivara-eyes-think {
+  from {
+    transform: translate(1px, -3px) scale(1.02);
+  }
+  to {
+    transform: translate(4px, -1px) scale(1.04);
+  }
+}
+@keyframes nivara-ear-left {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+@keyframes nivara-ear-right {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-7deg);
+  }
+}
+@keyframes nivara-gesture {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-14deg);
+  }
+}
+@keyframes nivara-wave-hand {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(-34deg);
+  }
+}
+@keyframes nivara-cheer-left {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(20deg);
+  }
+}
+@keyframes nivara-sparkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.7) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(18deg);
+  }
+}
+
+/* Nivara assistant layout helpers */
+.nivara-listening-ring {
+  position: absolute;
+  inset: 12%;
+  border-radius: 999px;
+  border: 2px solid rgba(103, 232, 249, 0.55);
+  pointer-events: none;
+  animation: nivara-ring 1.8s ease-out infinite;
+}
+.nivara-listening-ring-2 {
+  animation-delay: 0.6s;
+}
+.nivara-listening-ring-3 {
+  animation-delay: 1.2s;
+}
+@keyframes nivara-ring {
+  0% {
+    transform: scale(0.82);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+}
+.nivara-wave-bar {
+  display: inline-block;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #67e8f9, #38bdf8);
+  animation: nivara-bar 0.9s ease-in-out infinite;
+}
+@keyframes nivara-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+.nivara-typing-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: nivara-typing 1.2s ease-in-out infinite;
+}
+.nivara-typing-dot:nth-child(2) {
+  animation-delay: 0.18s;
+}
+.nivara-typing-dot:nth-child(3) {
+  animation-delay: 0.36s;
+}
+@keyframes nivara-typing {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .snow-dot {
+    display: none;
+  }
+}

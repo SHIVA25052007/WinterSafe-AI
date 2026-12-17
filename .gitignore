@@ -257,8 +257,7 @@ frontend/playwright-report/
 frontend/test-results/
 frontend/.playwright/
 
-# Local QA / demo capture artifacts (published screenshots and demo video live in
-# assets/screenshots and demo/, which are committed)
+# Local QA artifacts; committed screenshot/video evidence lives in demo/.
 qa-artifacts/
 *.webm
 *.tmp

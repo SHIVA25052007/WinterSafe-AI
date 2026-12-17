@@ -1,0 +1,69 @@
+{
+  "captured_at": "2026-12-17",
+  "browser": "Google Chrome on Windows via Playwright",
+  "application": "WinterSafe local Vite frontend and SAM local API",
+  "checks": [
+    {
+      "name": "dashboard-and-docked-mascot",
+      "result": "pass",
+      "evidence": "screenshots/01-home-docked.png"
+    },
+    {
+      "name": "assistant-dialog-and-microphone-consent",
+      "result": "pass",
+      "evidence": ["screenshots/02-assistant-expanded.png", "screenshots/03-microphone-consent.png"]
+    },
+    {
+      "name": "listening-state",
+      "result": "pass-ui-state-only",
+      "evidence": "screenshots/04-assistant-listening.png",
+      "note": "Microphone permission and SpeechRecognition events were stubbed; no real speech was captured."
+    },
+    {
+      "name": "typed-london-rain-question",
+      "result": "pass",
+      "answer": "Tomorrow in London, rain is likely: about a 100% chance with around 2.3 mm expected. Take an umbrella or raincoat.",
+      "note": "Answer was composed from the live Open-Meteo forecast and local SAM risk flow at capture time; forecast values are time-sensitive."
+    },
+    {
+      "name": "speaking-state",
+      "result": "pass-ui-event-observed-audibility-unverified",
+      "evidence": "screenshots/05-assistant-speaking.png",
+      "note": "The first exploration used Windows-installed native voices and observed the browser synthesis onstart/UI state. Audible output was not independently confirmed. The committed video is silent."
+    },
+    {
+      "name": "language-picker-and-arabic-rtl",
+      "result": "pass",
+      "detail": "14 options (Auto plus 13 authored languages); Arabic sets dir=rtl.",
+      "evidence": ["screenshots/06-language-selection.png", "screenshots/07-arabic-rtl.png"]
+    },
+    {
+      "name": "microphone-denial-and-text-fallback",
+      "result": "pass-controlled-denial",
+      "detail": "Denied permission mapped to micDenied; typed send remained enabled."
+    },
+    {
+      "name": "mobile-and-reduced-motion",
+      "result": "pass",
+      "detail": "At 390px viewport, scrollWidth and clientWidth were both 390. Reduced-motion matched and computed animation duration was 1e-06s.",
+      "evidence": "screenshots/08-mobile-expanded.png"
+    },
+    {
+      "name": "risk-error-and-retry",
+      "result": "pass",
+      "detail": "Injected one HTTP 503 for risk analysis; the error state rendered and retry recovered on the second request.",
+      "evidence": "screenshots/09-risk-error.png"
+    },
+    {
+      "name": "uncaught-page-errors",
+      "result": "pass",
+      "detail": "No page errors or console errors observed in the primary manual browser QA run."
+    }
+  ],
+  "limitations": [
+    "Speech recognition, microphone permission and listening transcript were not validated with a physical microphone.",
+    "Speech synthesis audible output was not independently verified.",
+    "Screenshots and silent video demonstrate UI states only; speech behavior depends on browser, OS, locale, permissions and installed voices."
+  ],
+  "repeatable_capture": "From frontend/, npm run screenshots and npm run demo:video use frontend/scripts/qa-browser.mjs to stub permission and speech callbacks for deterministic captures."
+}
