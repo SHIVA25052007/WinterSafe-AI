@@ -1,21 +1,77 @@
-# WinterSafe AI
+# ❄️ WinterSafe AI
 
-**WinterSafe AI** is a local-first weather and safety dashboard with a transparent rule-based risk engine and **Nivara**, an animated, multilingual weather companion. It combines current conditions and forecasts with eight explainable hazard assessments, practical preparation advice, and consent-based voice controls.
+**A local-first weather and winter-safety dashboard with Nivara, an animated multilingual assistant.** WinterSafe combines public forecasts with a transparent rule-based risk assessment to help people understand changing conditions and prepare. It is an informational project—not an official alert service.
 
-> **Safety and AI note:** despite the project name, the risk engine and Nivara do not call an AI/ML model. The risk API reports `uses_ai_model: false`. Risk levels are informational, project-authored guidance—not official alerts. Always follow local weather services and emergency authorities.
+> **Important:** Despite the project name, WinterSafe does **not** use a generative or machine-learning model. The API explicitly reports `uses_ai_model: false`. Risk levels are project-authored heuristics, not probabilities or official warnings. Follow local authorities and official weather services.
 
-## Run locally (no cloud account or API keys)
+[🎬 **Watch the 25-second demo video**](demo/wintersafe-ai-demo.mp4) · [Architecture](docs/ARCHITECTURE.md) · [Risk model](docs/RISK_MODEL.md) · [Privacy](docs/DATA_AND_PRIVACY.md)
 
-Requirements: Python 3.14 (or the version supported by the checked-in SAM template), AWS SAM CLI, Docker, Node.js 22+, and npm. The API and frontend run locally; weather, air-quality and geocoding data are fetched from free public Open-Meteo endpoints in the browser.
+## At a glance
 
-From the repository root, start the local SAM API:
+- 🌦️ Current conditions, hourly and daily forecasts, air-quality context and location search.
+- ⚠️ Eight explainable hazard assessments with evidence, recommendations, preparation checklist and emergency guidance.
+- 🧣 Nivara: an original animated mascot, docked on the dashboard and expandable into an assistant.
+- 🌍 Thirteen authored interface/response languages plus Auto, including Arabic right-to-left layout.
+- 🎙️ Optional browser-native speech recognition and speech synthesis, with explicit microphone consent and typed fallback.
+- ♿ Keyboard-aware controls, visible transcripts and replies, responsive layout, and reduced-motion support.
+- 🏠 Local SAM backend; no deployment, API key, paid service or account required for the local workflow.
+
+## Screenshots
+
+These genuine Chromium captures show the running WinterSafe interface. See [all demo evidence and capture notes](demo/README.md).
+
+### Dashboard, forecast and risk
+
+![WinterSafe weather dashboard, forecast, risk assessment and docked Nivara](docs/screenshots/dashboard-weather-and-risk-docked-nivara.png)
+
+### Nivara assistant
+
+![Nivara expanded assistant](docs/screenshots/nivara-expanded-assistant.png)
+
+| Listening UI | Speaking UI |
+|---|---|
+| ![Nivara listening state](docs/screenshots/nivara-listening-state.png) | ![Nivara speaking state](docs/screenshots/nivara-speaking-ui-state.png) |
+
+> Listening and speaking images document **UI states only**. Capture shims simulate permission and speech callbacks. They do not prove physical-microphone recognition or audible speech. Actual speech support depends on browser, operating system, permissions, network, locale and installed voices.
+
+### Languages and responsive layout
+
+| Language selector | Arabic RTL | Mobile layout |
+|---|---|---|
+| ![Nivara language selection](docs/screenshots/language-selection.png) | ![Arabic right-to-left layout](docs/screenshots/arabic-right-to-left.png) | ![Mobile responsive Nivara assistant](docs/screenshots/mobile-responsive-assistant.png) |
+
+## Demo video
+
+[▶️ **Open the WinterSafe AI demo (MP4)**](demo/wintersafe-ai-demo.mp4)
+
+The 25.44-second H.264 screen recording is silent (no audio stream). It demonstrates rendered app states only; it is not evidence of working speech recognition or audible synthesis. GitHub may show the video as a downloadable file rather than an inline player.
+
+## Run locally
+
+### Requirements
+
+- Python 3.14 (or the runtime supported by the checked-in SAM template)
+- [AWS SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html)
+- Docker, running locally for SAM Lambda emulation
+- Node.js 22+ and npm
+- Internet access for public weather, air-quality and geocoding data
+
+No AWS account, cloud deployment, API key or paid service is required. SAM runs locally; do **not** run `sam deploy` for this project.
+
+### 1. Start the local SAM API
+
+From the repository root:
 
 ```bash
 sam build
 sam local start-api --host 0.0.0.0 --port 3000
 ```
 
-In a second terminal:
+The API is available at `http://localhost:3000`. Check `http://localhost:3000/api/health`; the original starter endpoint is still available at `http://localhost:3000/hello`.
+
+### 2. Start the frontend
+
+In another terminal:
 
 ```bash
 cd frontend
@@ -23,77 +79,71 @@ npm ci
 npm run dev
 ```
 
-Open <http://localhost:5173>. Vite proxies `/api/*` to the local SAM API on port 3000. You can check the service with `curl http://localhost:3000/api/health`; the original sample remains available at `http://localhost:3000/hello`.
+Open <http://localhost:5173>. Vite proxies `/api/*` to the local SAM service at port 3000. On WSL, run Docker and SAM in the same environment as the repository, then open the Vite localhost URL in your browser.
 
-For WSL, run Docker/SAM in the same environment as this repository. Open the Vite URL from the Windows browser; microphone permission and speech support depend on the browser and its secure-context rules. `localhost` is considered a secure context in current browsers. No AWS deployment is needed or performed by these instructions.
-
-### Common commands
+### Tests and repeatable visual QA
 
 ```bash
-# Frontend checks
+# Frontend tests and production typecheck/build
 cd frontend
 npm test
 npm run build
 
-# Backend unit tests (from repository root; activate your Python environment as needed)
+# Backend unit tests (from repository root, in your Python environment)
 python -m pip install -r tests/requirements.txt
 python -m pytest tests/unit -q
-
-# Optional repeatable browser evidence; local SAM and Vite servers must be running
-cd frontend
-npm run screenshots
-npm run demo:video
 ```
 
-The capture commands use Playwright Chromium and save outputs under `demo/`. On first use, install the browser with `npx playwright install chromium` from `frontend/`. Their browser harness stubs microphone permission, speech-recognition events and synthesis events to make visual states reproducible; it does not capture speech audio or verify that a person can hear it. The weather/risk UI calls remain connected to configured local/public data sources. `FFMPEG_PATH` may be set to an ffmpeg executable to create the MP4 alongside the WebM.
+Latest recorded results: **35 frontend tests passed**, **135 backend unit tests passed**, and the TypeScript/production build passed. Deployed-stack integration tests were not run because they require AWS deployment.
 
-The deployed-stack integration tests under `tests/integration` are intentionally not run: they require a deployed AWS stack. Do not run `sam deploy` for the local-only project without explicit authorization.
+For deterministic screenshot/video recapture, start both local services, then from `frontend/` run `npx playwright install chromium`, `npm run screenshots` and/or `npm run demo:video`. The harness stubs microphone permission and speech events; it does not record audio. `FFMPEG_PATH` may be set to an ffmpeg executable for MP4 conversion. See [demo capture notes](demo/README.md).
 
-## What’s included
+## Nivara, language and speech
 
-- **Live dashboard:** current conditions, hourly/daily forecast, air quality, saved/current location, and responsive charts.
-- **Risk engine:** deterministic assessment of temperature swings, extreme cold/heat, heavy rain, wind, thunderstorms, snow/ice, and runoff/flood indicators. Responses include scores, evidence, recommendations, checklist and emergency guidance.
-- **Nivara:** authored animated SVG mascot, docked and expanded layouts, typed questions, consent-first microphone flow, visible transcripts and replies, and an accessible language picker.
-- **13 authored languages plus Auto:** English, Hindi, Kannada, Telugu, Tamil, French, Spanish, German, Portuguese, Arabic, Japanese, Korean and Simplified Chinese. Arabic uses right-to-left layout.
-- **Transparency and accessibility:** published thresholds, data attribution, keyboard/focus handling, error/retry feedback, reduced-motion support, and text fallback when speech is unavailable.
-- **Preserved SAM starter:** the original `hello_world` Lambda and `/hello` route remain in the template with the original unit tests.
+Nivara's mascot and UI are authored SVG/CSS. Assistant replies use deterministic intent/phrase matching and authored templates grounded in the currently loaded weather/risk data; there is no model-backed chat. The thirteen authored languages are English, Hindi, Kannada, Telugu, Tamil, French, Spanish, German, Portuguese, Arabic, Japanese, Korean and Simplified Chinese. Auto uses the browser language when supported, otherwise English; question-language recognition is heuristic, not general-purpose language identification or translation.
 
-## Assistant behavior and limitations
+Speech is optional and browser-native. Recognition is available only where the browser exposes a compatible Web Speech API; some implementations may send audio to a browser-vendor service, so WinterSafe does not claim offline recognition. Microphone permission is requested only after the user initiates the flow and accepts consent. Speech synthesis depends on installed browser/OS voices and may not be available for every language. When speech is unsupported, denied or unavailable, users can continue with typed input and visible text responses. No captured microphone audio is persisted by WinterSafe.
 
-Nivara uses authored phrase templates and deterministic keyword/intent matching—not a generative model. The “Auto” choice uses the browser language when it is one of the authored languages; otherwise English. Question language may also be inferred using script/keyword heuristics. Neither behavior is general-purpose language identification, and it can misclassify mixed-language, uncommon or ambiguous input. Answers are composed from the selected forecast and risk response; Nivara does not independently verify forecasts or offer official emergency advice.
+## Risk engine
 
-Speech is browser-native and optional:
+The Python engine evaluates eight forecast-derived categories: temperature swings, extreme cold, extreme heat, heavy rain, wind, thunderstorms, snow/ice, and a runoff/flood indicator. It validates inputs and returns tiered assessments with hazard-specific evidence, recommendations, a checklist and emergency guidance. Thresholds and assumptions are versioned and inspectable through `GET /api/thresholds` and [`risk_engine/thresholds.py`](risk_engine/thresholds.py).
 
-- Speech recognition is available only in browsers that expose the Web Speech recognition API; support and service behavior vary by browser, operating system, locale, network and permissions. Some implementations send recognition audio to a browser-vendor service. The app does not promise local/offline recognition.
-- Microphone access is requested only after the user chooses the microphone and accepts the consent prompt. Permission denial, missing devices or unsupported browsers leave text entry available. The temporary permission stream is stopped immediately; speech recognition is controlled by the browser API.
-- Speech synthesis is selected from the voices installed by the browser/operating system. A matching voice may not exist for every language; when there is no suitable voice, the response remains visible as text. The app cannot guarantee pronunciation, voice quality or audible output.
-- Demo screenshots/video are UI evidence. Capture scripts stub speech behavior and are silent; a visible “listening” or “speaking” state is not proof of actual recognition or audible speech.
+This is a deterministic rules engine—not a trained forecasting model, flood model or official warning system. Its numeric scores are not probabilities. Forecast uncertainty and local terrain, drainage, infrastructure and individual circumstances are not fully represented. A missing/unassessed hazard must not be interpreted as “safe.” Read the [risk model documentation](docs/RISK_MODEL.md) and follow official local alerts.
 
-## Data, privacy and cost
+## Architecture and technologies
 
-The dashboard makes direct browser requests to Open-Meteo forecast, air-quality and geocoding services, and BigDataCloud reverse geocoding. Those services receive the relevant location/request data under their own terms. No API key is configured. The local SAM risk engine is stateless and uses only the submitted forecast subset; it does not persist requests. Browser local storage is used for user preferences/saved location. Browser speech APIs are subject to the browser provider's own processing and privacy behavior.
+```text
+Browser: React + TypeScript + Vite
+  ├─ Open-Meteo forecast / air-quality / geocoding + BigDataCloud reverse geocoding
+  └─ Vite /api proxy → AWS SAM local API → Python deterministic risk engine
+```
 
-This setup intentionally avoids paid APIs, hosting, subscriptions and cloud deployment. Public service availability, rate limits and data terms can change; “free” is not a guarantee of uptime. See [Data and privacy](docs/DATA_AND_PRIVACY.md) for details.
+The frontend requests public weather data directly from the browser. SAM/Docker emulate Lambda locally; there is no database, account system, AWS deployment or model connection in this workflow. The original `hello_world` Lambda, `/hello` route and starter tests are preserved.
 
-## Project docs and demo evidence
+**Stack:** React 19, TypeScript, Vite, Tailwind CSS, Three.js/React Three Fiber, Motion, Recharts, Python, AWS SAM CLI, pytest, Vitest and Playwright.
 
-- [Architecture and local API](docs/ARCHITECTURE.md)
-- [Risk model, thresholds and limitations](docs/RISK_MODEL.md)
-- [Voice, language and accessibility](docs/VOICE_AND_ACCESSIBILITY.md)
-- [Data and privacy](docs/DATA_AND_PRIVACY.md)
-- [Final project report](FINAL_PROJECT_REPORT.md)
-- [Screenshots and QA notes](demo/README.md)
+See [architecture and API details](docs/ARCHITECTURE.md).
+
+## Privacy, cost and limitations
+
+- Weather/geocoding providers receive the location or place query needed for requests; consult their current terms and privacy notices. Public endpoints may change availability, terms or rate limits.
+- Location and microphone access are optional. Browser preferences/saved location may be held in local storage. The local risk function is stateless and does not persist requests.
+- Browser speech processing is governed by browser/OS behavior and may use a vendor network service. Recognition and audible synthesis were **not independently verified** as part of the committed evidence.
+- Risk guidance is informational and threshold-based, not official or professionally validated advice. Language and place detection are heuristic.
+- Local workflow uses free public data and local tools; no paid AI, hosting or subscriptions are required. ₹0 project budget target; provider terms/availability are not guaranteed.
+
+More: [data and privacy](docs/DATA_AND_PRIVACY.md), [voice and accessibility](docs/VOICE_AND_ACCESSIBILITY.md), and [final project report](FINAL_PROJECT_REPORT.md).
 
 ## Repository map
 
 ```text
-hello_world/        Preserved original sample Lambda
-risk_engine/        Rule-based risk engine and SAM API handler
-tests/              Backend unit tests (integration requires deployed AWS)
-frontend/           React + TypeScript + Vite dashboard and Nivara
-frontend/tests/     Frontend unit/component tests
-frontend/scripts/   Repeatable screenshot/video capture harness
-demo/               Committed UI evidence and capture notes
-docs/               Architecture, risk, privacy and voice documentation
-template.yaml       Local SAM API routes and Lambda functions
+hello_world/        Preserved original SAM sample
+risk_engine/        Python validation, thresholds and risk assessment
+frontend/           React/TypeScript dashboard, Nivara and tests
+frontend/scripts/   Playwright UI evidence capture helpers
+docs/screenshots/   Dashboard, assistant, language and mobile images
+docs/               Architecture, risk, privacy and accessibility guides
+demo/               Silent MP4 walkthrough, screenshots and QA notes
+tests/              Backend unit tests; integration requires deployment
+template.yaml       SAM API/Lambda resources
 ```
